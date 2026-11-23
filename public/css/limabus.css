@@ -1,0 +1,136 @@
+:root {
+    --ink: #152e49; --muted: #53677a; --blue: #1559b9; --line: #dce4eb; --wash: #f4f7fa;
+    --bs-body-font-family: "Inter", "Segoe UI", Arial, sans-serif; --bs-body-color: var(--ink);
+    --bs-link-color: var(--blue); --bs-border-radius: .6rem;
+}
+body { min-height: 100vh; display: flex; flex-direction: column; background: #fff; }
+main { flex: 1; }
+a { text-underline-offset: .25em; }
+h1,h2,h3 { font-weight: 730; letter-spacing: -.045em; }
+.container { max-width: 1248px; padding-inline: clamp(1.2rem,4vw,3.2rem); }
+.site-header { background: white; position: relative; z-index: 5; border-bottom: 1px solid var(--line); }
+.navbar { min-height: 74px; padding-block: .65rem; }
+.brand { display: inline-flex; align-items: center; gap: .52rem; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.7rem; letter-spacing: -.07em; }
+.brand-blue { color: var(--blue); }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: white; background: var(--blue); }
+.main-links { margin: 0 auto; gap: 1.2rem; }
+.nav-link,.login-link,.account-links .btn { font-weight: 600; font-size: .91rem; }
+.nav-link { color: var(--muted); }
+.nav-link.active,.nav-link:hover,.login-link:hover { color: var(--blue) !important; }
+.nav-link.active { position: relative; }
+@media(min-width:992px) { .nav-link.active::after { content: ""; position: absolute; height: 2px; background: var(--blue); bottom: 1px; left: .5rem; right: .5rem; } }
+.account-links,.login-link { display: flex; align-items: center; gap: .45rem; }
+.account-links { gap: 1.4rem; }
+.login-link { color: var(--ink); text-decoration: none; }
+.btn { font-weight: 650; border-radius: .55rem; padding: .59rem 1.12rem; }
+.btn-primary { --bs-btn-bg: var(--blue); --bs-btn-border-color: var(--blue); --bs-btn-hover-bg: #0e499d; --bs-btn-hover-border-color: #0e499d; }
+.btn-outline-primary { --bs-btn-color: var(--blue); --bs-btn-border-color: #b5cbea; --bs-btn-hover-bg: var(--blue); }
+.btn-sm { padding: .36rem .78rem; }
+.hero { position: relative; overflow: hidden; background-color: #203d50; color: white; }
+.hero-photo { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(10,32,54,.89),rgba(10,32,54,.71) 31%,rgba(10,32,54,.14) 65%,rgba(10,32,54,.02)), url('../images/route-atlantique.jpg') center 55%/cover; }
+.hero-inner { position: relative; padding-top: clamp(3rem,4.8vw,4.75rem); padding-bottom: 6.25rem; }
+.region-label,.eyebrow,.destination-region { display: flex; align-items: center; gap: .6rem; font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.region-label { width: fit-content; color: #eef7ff; background: rgba(19,48,67,.36); border: 1px solid #ffffff59; padding: .35rem .65rem; border-radius: 50rem; font-size: .71rem; }
+.region-label span { width: .44rem; height: .44rem; background: #efbb78; border-radius: 50%; }
+.hero h1 { font-size: clamp(3.2rem,5.3vw,5rem); line-height: 1.02; margin: 1.05rem 0 .95rem; letter-spacing: -.06em; }
+.hero em { font-family: Georgia, "Times New Roman", serif; font-weight: 500; color: #ffe1ab; letter-spacing: -.055em; }
+.hero p { font-size: clamp(1rem,1.3vw,1.13rem); color: #f5f8fb; line-height: 1.65; margin: 0; }
+.search-card,.panel,.table-shell { background: white; border: 1px solid var(--line); border-radius: .95rem; }
+.search-card { padding: 1.35rem 1.65rem 1.55rem; }
+.home-search { margin-top: -3.25rem; position: relative; box-shadow: 0 8px 28px #19304a12; }
+.search-card h2 { display: flex; align-items: center; gap: .65rem; font-size: 1.21rem; margin: 0 0 1rem; }
+.square-icon { display: inline-grid; place-items: center; border-radius: .55rem; color: var(--blue); background: #eaf2fd; width: 33px; height: 33px; flex-shrink: 0; }
+.search-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; align-items: end; gap: .95rem; }
+.home-search .search-grid { grid-template-columns: 1fr 1.22fr 1fr auto; }
+label,.field-label { display: block; margin-bottom: .38rem; font-weight: 630; font-size: .89rem; }
+.field-with-icon { position: relative; }
+.field-with-icon > svg { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: #698095; }
+.form-control,.form-select,.fixed-field { border-color: #ccd7e0; min-height: 46px; border-radius: .48rem; color: var(--ink); }
+.field-with-icon :is(.form-control,.form-select),.fixed-field { padding-left: 2.65rem; font-size: .94rem; }
+.form-select { padding-right: 2.1rem; }
+.fixed-field { display: flex; align-items: center; border: 1px solid var(--line); background: #f7f9fb; }
+.search-button { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: .55rem; padding-inline: 1.35rem; }
+.home-section,.departures-zone,.services { padding-block: 3.35rem; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 0 0 1.3rem; }
+.section-heading h2,.services h2 { font-size: clamp(1.8rem,2.8vw,2.45rem); margin: 0; }
+.eyebrow { color: var(--blue); margin-bottom: .45rem; }
+.eyebrow span { width: 22px; height: 2px; background: #d19553; }
+.section-link { color: var(--blue); font-size: .93rem; font-weight: 650; white-space: nowrap; }
+.destination-grid,.service-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.2rem; }
+.destination-card { position: relative; isolation: isolate; display: block; height: clamp(190px,17.5vw,237px); background: #435c59; border-radius: .85rem; overflow: hidden; color: #fff; text-decoration: none; }
+.destination-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; position: absolute; z-index: -2; }
+.destination-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,rgba(11,27,40,.87),rgba(11,27,40,.02) 76%); z-index: -1; }
+.destination-card:hover img { transform: scale(1.035); }
+.price-tag { position: absolute; right: .9rem; top: .9rem; background: #fff; color: var(--ink); border-radius: 50rem; padding: .25rem .7rem; font-size: .8rem; }
+.destination-info { position: absolute; bottom: 1.05rem; left: 1.2rem; }
+.destination-region { font-weight: 550; letter-spacing: .08em; font-size: .72rem; gap: .3rem; }
+.destination-info h3 { font-size: 1.65rem; margin: .25rem 0 0; }
+.departures-zone { background: var(--wash); border-block: 1px solid var(--line); }
+.table-shell { overflow-x: auto; }
+.table { --bs-table-color: var(--ink); }
+.table th { white-space: nowrap; font-size: .84rem; color: var(--muted); background: #f4f7fa; }
+.table :is(td,th) { padding: .88rem 1.05rem; border-color: var(--line); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table small { display: block; color: var(--muted); }
+.money { font-weight: 700; white-space: nowrap; }
+.service-grid { margin-top: 1.3rem; }
+.service-grid > div { border-left: 2px solid #d7e5f4; padding-left: 1.15rem; }
+.service-grid h3,.panel h2 { font-size: 1.23rem; margin: .65rem 0 .4rem; }
+.service-grid p,.lede,.muted { color: var(--muted); }
+.site-footer { border-top: 1px solid var(--line); padding: 1.4rem 0; }
+.footer-inner { display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+.footer-inner .brand { font-size: 1.28rem; }
+.footer-inner .brand-mark { width: 32px; height: 32px; }
+.footer-inner > a:last-child { margin-left: auto; }
+.page { padding-block: 2.8rem 4rem; }
+.page h1 { font-size: clamp(2.15rem,4vw,3.3rem); margin-bottom: .75rem; }
+.lede { font-size: 1.06rem; margin-bottom: 1.65rem; }
+.panel { padding: clamp(1.25rem,3vw,2rem); }
+.panel h2:first-child { margin-top: 0; }
+.panel dl { display: grid; grid-template-columns: auto 1fr; gap: .65rem 1.4rem; margin: 1.25rem 0; }
+.panel dd { margin: 0; }
+.panel dt { color: var(--muted); font-weight: 500; }
+.auth-wrap { max-width: 520px; margin-inline: auto; }
+.form-stack { display: grid; gap: 1rem; }
+.workspace-nav { display: flex; flex-wrap: wrap; gap: .28rem .6rem; padding: .65rem 0; border-bottom: 1px solid var(--line); margin-bottom: 1.8rem; }
+.workspace-nav a { padding: .4rem .7rem; border-radius: .45rem; font-weight: 600; text-decoration: none; font-size: .9rem; color: var(--muted); }
+.workspace-nav a.active { background: #eaf2fd; color: var(--blue); }
+.compact { margin-top: 1.8rem; align-items: center; }
+.compact h2 { font-size: 1.4rem; }
+.stats,.tickets { display: grid; grid-template-columns: repeat(auto-fit,minmax(175px,1fr)); gap: 1rem; }
+.stat strong { display: block; font-size: 2.2rem; }
+.stat span { color: var(--muted); }
+.status { background: #edf1f5; color: #405569; border-radius: 5rem; padding: .25rem .65rem; font-size: .86rem; white-space: nowrap; }
+.status.confirmee { background: #e2f4ec; color: #176743; }
+.status.en_attente { background: #fff0cc; color: #755015; }
+.empty-state { color: var(--muted); padding: 1.25rem; }
+.qr-placeholder { border: 1px dashed #9caec0; color: var(--muted); border-radius: .55rem; padding: 1rem; text-align: center; }
+.pagination { margin-top: 1rem; }
+.action-group { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+@media(max-width:991px) {
+    .main-links { gap: 0; margin-top: .8rem; }
+    .account-links { margin: .5rem 0; }
+    .home-search .search-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .hero-photo { background-position: 56% center; }
+}
+@media(max-width:700px) {
+    .navbar { min-height: 62px; }
+    .hero-photo { background-image: linear-gradient(90deg,#102c45d9,#102c4540),url('../images/route-atlantique.jpg'); background-position: 59% center; }
+    .hero-inner { padding-top: 3rem; padding-bottom: 4.5rem; }
+    .hero h1 { font-size: clamp(3.1rem,10vw,4rem); }
+    .home-search { margin-top: -1.8rem; }
+    .search-card { padding: 1.1rem; }
+    .search-grid,.home-search .search-grid { grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .search-grid:not(.home-search .search-grid) .search-button { grid-column: 1/-1; }
+    .destination-grid,.service-grid { grid-template-columns: 1fr; }
+    .destination-card { height: 200px; }
+    .home-section,.departures-zone,.services { padding-block: 2.25rem; }
+    .footer-inner > a:last-child { margin-left: 0; }
+    .section-heading { flex-wrap: wrap; }
+    .page { padding-block: 1.6rem 2.6rem; }
+}
+@media(max-width:480px) {
+    .search-grid,.home-search .search-grid { grid-template-columns: 1fr; }
+    .home-search .fixed-field { min-height: 40px; }
+}
+@media(prefers-reduced-motion:reduce) { .destination-card img { transition: none; } }
