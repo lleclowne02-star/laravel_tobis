@@ -2,21 +2,118 @@
 
 Prototype universitaire de transport régional au départ d’Essaouira, réalisé avec Laravel 13, MySQL, Blade et Bootstrap 5. Les horaires, les tarifs et les images de destination servent à la démonstration.
 
-## Lancer le projet
+# How we will work on the project, and things to do or avoid
 
-1. Démarrez MySQL ou MariaDB dans XAMPP et créez une base vide nommée `limabus` si elle n’existe pas.
-2. Dans `.env`, vérifiez `APP_ENV=local`, `DB_CONNECTION=mysql`, `DB_DATABASE=limabus` et les identifiants de votre serveur. Sur une nouvelle copie du projet, exécutez `composer install`, copiez `.env.example` vers `.env`, puis lancez `php artisan key:generate`.
-3. Depuis le dossier contenant `artisan`, exécutez les commandes suivantes.
+----
 
-```sh
-php artisan migrate
-php artisan db:seed
-php artisan serve
+### 1. First of all check your php version so its  8.2 or more than .2 to avoid php2shell CVE  using the cmd
+
+```bash
+ php -v
 ```
+----
 
-Ouvrez l’adresse affichée par Artisan. Bootstrap, les images et le JavaScript sont servis depuis le dossier `public`.
+### 2.Installing the project on your computer 
 
-## Essayer la démonstration
+```bash 
+git clone <this repo url>
+cd project-name
+cp .env.example .env
+composer install
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+
+```
+* dont forget to configure your database on .env and connect it 
+---- 
+### 3.Git workflow
+```bash
+git checkout main
+git pull
+git checkout -b feature/task_name
+
+git add .
+git commit -m "message"
+git push -u origin feature/task_name
+```
+* Open a Pull Request on Github
+* Someone reviews it and merges it
+
+---- 
+### 4.Things to remember
+
+* If there is a new migration 
+update your main  then update your branch running this cmds 
+```bash
+ git checkout main
+ git pull
+ git checkout  feature/your_task_name
+ git merge main
+``` 
+```php 
+php artisan migrate
+```
+* Continue working also dont forget to update your branch often
+
+---- 
+ 
+### 5. About Database
+* Everyone uses their own local database, no body shares one during development
+* Everyone has the same structure(tables and columns) because of migration
+* Everyone has the same data because of seeders
+* A shared database is only for the final demo
+1. ⚠️ Important things to remember
+      * new table,changed column               ,or delete  always run a new migration dont ,write it  on your (SGBD) we can't see your updates
+     * run
+       ```php artisan migrate```
+      to test it
+     * tell the team about the migration
+     * never edit an old migration that was already pushed 
+create a new one 
+
+---- 
+### 6.Who starts first
+1. One person  creates the  Laravel project, layout (navbar and footer), .env.example, route files. Pushes it to main.
+
+2. Everyone else clones it.
+3. Then all work at the same time on their own branches
+ 
+| Role | Name  |
+| ----- | ------- |
+| Front  | Badr     |
+| CRUD/Order   | Kaajmar |
+| Auth | Mustapha    |
+| Payment   | Youssef |
+
+4. if some one is struggling with something we help them
+---- 
+### 7. Routes and merge conflicts
+1. To resolve merge conflicts , conflict means when two people update same lines git writes
+both versions with<<<<<<<, =======, >>>>>>>.
+most of the time we keep both of them 
+delete marker lines and keep working and push
+2. the person who merges seconde fixes it
+3. to avoid this conflicts if you update a shared tell your team
+5. split routes into one file per area  route for auth one for payment and one for crud 
+6. routes/web.php only has require line nobody touches it, this is here is the code for example 
+```php 
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [HomeController::class, 'index']);
+
+require __DIR__.'/auth.php';
+require __DIR__.'/order.php';
+require __DIR__.'/payment.php';
+```
+7. agree on URL names, also give routes names
+8. to check if someone one used same URL twice run 
+``` php
+ php artisan route:list
+``` 
+### 8.more things about the project 
 
 Le premier seeding crée les comptes `client@limabus.test` et `admin@limabus.test`. La commande affiche une fois un mot de passe aléatoire pour chacun. Les seedings suivants conservent les comptes et complètent le programme des quinze prochains jours.
 
@@ -25,9 +122,3 @@ Le premier seeding crée les comptes `client@limabus.test` et `admin@limabus.tes
 - **Administrateur** — ouvrez `/admin/dashboard` pour gérer les bus, les trajets et les départs ou consulter les réservations.
 
 Le paiement utilise uniquement des données de démonstration. La vérification par e-mail et le QR code disposent chacun d’un emplacement prévu pour une prochaine version.
-
-## Se repérer dans le code
-
-Les routes se trouvent dans `routes/web.php`, les contrôleurs dans `app/Http/Controllers` et les relations entre les tables dans `app/Models`. Les vues Blade se trouvent dans `resources/views`. Les deux middleware de rôle sont déclarés dans `bootstrap/app.php`.
-
-La commande `php artisan test` vérifie notamment la séparation des rôles, le nombre de places, la confidentialité des réservations et la confirmation du paiement simulé. Les tests utilisent une base SQLite en mémoire.
